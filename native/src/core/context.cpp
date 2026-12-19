@@ -2,6 +2,7 @@
 
 #include "core/config_bridge.h"
 #include "jni/jni_hooks.h"
+#include "vector_fr/fr_probe.h"
 
 namespace vector::native {
 
@@ -102,6 +103,7 @@ void Context::InitHooks(JNIEnv *env) {
     jni::RegisterResourcesHook(env);
     jni::RegisterHookBridge(env);
     jni::RegisterNativeApiBridge(env);
+    vector_fr::InitProbe();
 }
 
 lsplant::ScopedLocalRef<jclass> Context::FindClassFromLoader(JNIEnv *env, jobject class_loader,
